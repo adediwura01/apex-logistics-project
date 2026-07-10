@@ -1,0 +1,177 @@
+@import url('https://googleapis.com');
+
+:root {
+  --primary-red: #d32f2f;
+  --primary-light: #fff5f5;
+  --dark-slate: #0f172a;
+  --text-muted: #64748b;
+  --surface-gray: #f8fafc;
+  --border-light: #f1f5f9; /* Softened border lines */
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--dark-slate);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Floating Dashboard Cards (Removed borders, shifted to high-end ambient shadows) */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  padding: 0 8% 80px 8%;
+  margin-top: -80px; 
+  position: relative;
+  z-index: 10;
+}
+
+.saas-card {
+  background: #ffffff;
+  border: none; /* Removed heavy border lines */
+  border-radius: 20px;
+  padding: 40px 32px;
+  /* Premium layered soft shadow structure */
+  box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.04), 0 20px 50px -20px rgba(15, 23, 42, 0.06);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.saas-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.12);
+}
+
+.badge-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(211, 47, 47, 0.05);
+  color: var(--primary-red);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+}
+
+.btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--primary-red);
+  color: #ffffff;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.2);
+}
+
+.btn-crimson:hover {
+  background-color: #b71c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3);
+}
+
+/* Premium Range Slider Track Styling */
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  outline: none;
+  margin: 24px 0;
+  transition: background 0.2s ease;
+}
+
+/* Custom Premium Slider Handles */
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary-red);
+  border: 4px solid #ffffff; /* Clean inner border look */
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background-color: #b71c1c;
+}
+
+.range-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary-red);
+  border: 4px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+  transition: transform 0.15s ease;
+}
+
+/* ==========================================================================
+   DYNAMICS RESPONSIVE VIEWPORT BREAKPOINTS 
+   ========================================================================== */
+
+/* Shifting styles on mobile screen dimensions (widths below 840px) */
+@media (max-width: 840px) {
+  /* Hides the bulky wide layouts */
+  .desktop-nav {
+    display: none !important;
+  }
+
+  /* Activates your custom hamburger touch targets */
+  .mobile-toggle-btn {
+    display: block !important;
+  }
+
+  /* Scales text headings down gracefully so they don't break onto multiple lines */
+  .hero-content-box h1 {
+    font-size: 2.3rem !important;
+  }
+  
+  .hero-content-box p {
+    font-size: 1rem !important;
+  }
+
+  /* Converts side-by-side rows into clean vertical column grids */
+  .calculator-grid, .content-grid {
+    flex-direction: column !important;
+  }
+  
+  /* Pulls your overlapping feature dashboard cards up neatly on phone dimensions */
+  .dashboard-grid {
+    margin-top: -60px !important;
+    gap: 20px !important;
+  }
+}
